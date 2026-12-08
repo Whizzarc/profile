@@ -24,8 +24,38 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Fine grid used by the background field */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
+/* Pointer-tracked tilt and spotlight for panels */
+.spotlight-cell {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.4s ease-out, border-color 0.3s;
+  will-change: transform;
+}
+
+.spotlight-glow {
+  background: radial-gradient(360px circle at var(--sx, 50%) var(--sy, 50%), rgba(255, 255, 255, 0.1), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.spotlight-cell:hover .spotlight-glow {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .spotlight-cell {
+    transform: none;
+    transition: none;
   }
 }

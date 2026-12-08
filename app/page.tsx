@@ -21,6 +21,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { ProjectArt } from "@/components/site/graphics";
+import { CursorField } from "@/components/site/cursor-field";
+import { SpotlightCell } from "@/components/site/spotlight-cell";
 
 const navLinks = [
   { href: "#services", label: "Services" },
@@ -122,6 +124,7 @@ function LogoMark() {
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
+      <CursorField />
       {/* Navigation */}
       <header className="sticky top-0 z-50 border-b border-neutral-900 bg-black/80 backdrop-blur">
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
@@ -197,11 +200,11 @@ export default function Home() {
             </div>
             <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-neutral-800 bg-neutral-800 md:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => (
-                <div key={service.title} className="bg-black p-8">
+                <SpotlightCell key={service.title}>
                   <service.icon className="size-6 text-neutral-300" aria-hidden="true" />
                   <h3 className="mt-6 text-lg font-semibold text-white">{service.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-neutral-400">{service.description}</p>
-                </div>
+                </SpotlightCell>
               ))}
             </div>
           </div>
