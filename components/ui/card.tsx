@@ -8,7 +8,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
       ref={ref}
       data-slot="card"
       className={cn(
-        "flex flex-col gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-6 text-slate-100 backdrop-blur transition-colors hover:border-cyan-400/40",
+        "flex flex-col gap-4 rounded-xl border border-neutral-800 bg-neutral-950 p-6 text-neutral-100 transition-colors hover:border-neutral-600",
         className,
       )}
       {...props}
@@ -46,7 +46,7 @@ const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttribu
     <p
       ref={ref}
       data-slot="card-description"
-      className={cn("text-sm leading-relaxed text-slate-400", className)}
+      className={cn("text-sm leading-relaxed text-neutral-400", className)}
       {...props}
     />
   ),
