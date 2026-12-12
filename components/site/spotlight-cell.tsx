@@ -35,7 +35,7 @@ export function SpotlightCell({ className, children }: { className?: string; chi
       ref={ref}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className={cn("spotlight-cell relative overflow-hidden bg-black/80 p-8 backdrop-blur", className)}
+      className={cn("spotlight-cell relative overflow-hidden bg-background/80 p-8 backdrop-blur", className)}
     >
       <div aria-hidden="true" className="spotlight-glow pointer-events-none absolute inset-0" />
       <div className="relative">{children}</div>

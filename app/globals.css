@@ -1,13 +1,46 @@
 @import "tailwindcss";
 
+/* Theme tokens. Dark is the default; light overrides them on <html data-theme="light">. */
 :root {
   --background: #000000;
   --foreground: #fafafa;
+  --surface: #0a0a0a;
+  --ink: #000000;
+  --fill: #ffffff;
+  --muted: #a3a3a3;
+  --subtle: #737373;
+  --border: #171717;
+  --border-strong: #262626;
+  --spot: rgba(255, 255, 255, 0.09);
+  --grid: rgba(255, 255, 255, 0.05);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --surface: #ffffff;
+  --ink: #fafafa;
+  --fill: #0a0a0a;
+  --muted: #525252;
+  --subtle: #8a8a8a;
+  --border: #ebebeb;
+  --border-strong: #d4d4d4;
+  --spot: rgba(0, 0, 0, 0.06);
+  --grid: rgba(0, 0, 0, 0.06);
+  color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-fill: var(--fill);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -22,13 +55,14 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 /* Fine grid used by the background field */
 .grid-overlay {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
 }
@@ -41,7 +75,7 @@ body {
 }
 
 .spotlight-glow {
-  background: radial-gradient(360px circle at var(--sx, 50%) var(--sy, 50%), rgba(255, 255, 255, 0.1), transparent 65%);
+  background: radial-gradient(360px circle at var(--sx, 50%) var(--sy, 50%), var(--spot), transparent 65%);
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -131,6 +165,20 @@ body {
 .nav-link:hover::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* Theme toggle icon swap */
+.theme-icon-sun,
+.theme-icon-moon {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
+}
+:root[data-theme="light"] .theme-icon-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+:root:not([data-theme="light"]) .theme-icon-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
