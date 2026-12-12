@@ -23,6 +23,7 @@ import {
 import { ProjectArt } from "@/components/site/graphics";
 import { CursorField } from "@/components/site/cursor-field";
 import { SpotlightCell } from "@/components/site/spotlight-cell";
+import { CountUp, Reveal, WordReveal } from "@/components/site/motion";
 
 const navLinks = [
   { href: "#services", label: "Services" },
@@ -31,36 +32,62 @@ const navLinks = [
   { href: "#contact", label: "Contact" },
 ];
 
+const capabilities = [
+  "iOS",
+  "Android",
+  "Windows",
+  "macOS",
+  "Linux",
+  "Web apps",
+  "Stream overlays",
+  "Print",
+  "Brand systems",
+  "Motion",
+];
+
+const stats = [
+  { value: "40+", label: "Products shipped" },
+  { value: "12", label: "Platforms covered" },
+  { value: "98%", label: "Clients who come back" },
+  { value: "6 wks", label: "Average time to first launch" },
+];
+
 const services = [
   {
     icon: AppWindow,
-    title: "Mobile Apps",
-    description: "Native and cross-platform apps for iOS and Android, from prototype to store release.",
+    title: "Mobile apps",
+    description:
+      "Native and cross-platform apps for iOS and Android. We take them from first prototype through to the store.",
   },
   {
     icon: Monitor,
-    title: "Desktop Software",
-    description: "Fast, reliable tools for Windows, macOS and Linux.",
+    title: "Desktop software",
+    description:
+      "Fast, dependable tools for Windows, macOS and Linux, with updates that install quietly in the background.",
   },
   {
     icon: Globe,
-    title: "Websites & Web Apps",
-    description: "Marketing sites and product-grade web applications built to load quickly.",
+    title: "Websites & web apps",
+    description:
+      "Marketing sites and product-grade web apps that load quickly, rank well and are easy to change later.",
   },
   {
     icon: Printer,
-    title: "Posters & Print Design",
-    description: "Posters, packaging and print pieces with a clean, editorial character.",
+    title: "Posters & print",
+    description:
+      "Posters, packaging and print pieces with a clean, editorial character and files that are ready for press.",
   },
   {
     icon: Radio,
-    title: "Streaming Art",
-    description: "Stream overlays, alerts and offline screens that look considered on every broadcast.",
+    title: "Streaming art",
+    description:
+      "Stream overlays, animated alerts and offline screens that look deliberate on every broadcast.",
   },
   {
     icon: Fingerprint,
-    title: "Brand Identity",
-    description: "Logos, type and colour systems, and guidelines that hold up across every screen.",
+    title: "Brand identity",
+    description:
+      "Logos, type and colour systems, and guidelines that stay coherent across every screen they appear on.",
   },
 ];
 
@@ -68,22 +95,25 @@ const services = [
 const projects = [
   {
     title: "Project Nova",
-    category: "Mobile App",
-    summary: "A cross-platform fitness tracker with live workout sync and a simple onboarding flow.",
+    category: "Mobile app",
+    summary:
+      "A cross-platform fitness tracker with live workout sync and an onboarding flow built around one question.",
     tags: ["iOS", "Android"],
     art: "nova" as const,
   },
   {
     title: "Project Helix",
-    category: "Desktop Software",
-    summary: "A local-first design tool with instant file sync and a keyboard-first interface.",
+    category: "Desktop software",
+    summary:
+      "A local-first design tool with instant file sync and a keyboard-first interface that stays out of the way.",
     tags: ["Desktop", "Tauri"],
     art: "helix" as const,
   },
   {
     title: "Project Pulse",
-    category: "Streaming Art",
-    summary: "A complete stream package: overlays, alert sets and offline screens.",
+    category: "Streaming art",
+    summary:
+      "A complete stream package: overlays, alert sets and offline screens that share one visual system.",
     tags: ["Overlays", "Alerts"],
     art: "pulse" as const,
   },
@@ -93,24 +123,38 @@ const processSteps = [
   {
     step: "01",
     title: "Discover",
-    description: "We clarify goals, audiences and constraints before any design work begins.",
+    description:
+      "We learn what you are building, who it is for and what would make it a success. You leave with a clear brief.",
+    deliverable: "Brief & roadmap",
   },
   {
     step: "02",
     title: "Design",
-    description: "Wireframes, visual systems and clickable prototypes, tested early.",
+    description:
+      "Wireframes, visual systems and clickable prototypes. We test them with real people before anything is built.",
+    deliverable: "Prototype & system",
   },
   {
     step: "03",
     title: "Build",
-    description: "Iterative development with a working build shared every week.",
+    description:
+      "We develop in short cycles and share a working build every week, so progress is visible and feedback is cheap.",
+    deliverable: "Weekly builds",
   },
   {
     step: "04",
     title: "Launch",
-    description: "Store submission, deployment and monitoring so the release goes smoothly.",
+    description:
+      "Store submissions, deployment and monitoring, so the release goes out cleanly and the first weeks are covered.",
+    deliverable: "Live & monitored",
   },
 ];
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">{children}</p>
+  );
+}
 
 function LogoMark() {
   return (
@@ -125,6 +169,7 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
       <CursorField />
+
       {/* Navigation */}
       <header className="sticky top-0 z-50 border-b border-neutral-900 bg-black/80 backdrop-blur">
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
@@ -135,7 +180,7 @@ export default function Home() {
           <ul className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="text-sm text-neutral-400 transition-colors hover:text-white">
+                <a href={link.href} className="nav-link text-sm text-neutral-400 transition-colors hover:text-white">
                   {link.label}
                 </a>
               </li>
@@ -150,41 +195,50 @@ export default function Home() {
       <main id="top" className="flex-1">
         {/* Hero */}
         <section className="mx-auto max-w-6xl px-6 pt-28 pb-24 lg:pt-36">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-neutral-500">
-            Design · Engineering · Brand
-          </p>
-          <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            We build the future across every screen.
+          <div className="fade-up" style={{ animationDelay: "100ms" }}>
+            <Eyebrow>Design · Engineering · Brand</Eyebrow>
+          </div>
+          <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <WordReveal text="We build the future across every screen." startDelay={150} />
           </h1>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-neutral-400">
-            Whizzarc is a studio for apps, software, websites, print and streaming art.
-            One team, one standard of craft, on every surface your audience uses.
+          <p className="fade-up mt-8 max-w-xl text-lg leading-relaxed text-neutral-400" style={{ animationDelay: "900ms" }}>
+            Whizzarc is a design and engineering studio for apps, software, websites, print and streaming art.
+            We make products that look precise, feel fast and hold together on every surface.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="fade-up mt-10 flex flex-wrap items-center gap-4" style={{ animationDelay: "1100ms" }}>
             <Button asChild size="lg">
               <a href="#contact">
                 Start a project <ArrowRight className="size-4" />
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href="#work">View work</a>
+              <a href="#work">View selected work</a>
             </Button>
           </div>
         </section>
 
+        {/* Capabilities marquee */}
+        <div className="marquee overflow-hidden border-y border-neutral-900 py-5" aria-hidden="true">
+          <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
+            {[...capabilities, ...capabilities].map((item, i) => (
+              <span key={`${item}-${i}`} className="flex items-center gap-12 font-mono text-xs uppercase tracking-[0.3em] text-neutral-500">
+                {item}
+                <span className="size-1 rounded-full bg-neutral-600" />
+              </span>
+            ))}
+          </div>
+        </div>
+
         {/* Stats */}
-        <section className="border-y border-neutral-900">
-          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 py-12 md:grid-cols-4">
-            {[
-              { value: "40+", label: "Products shipped" },
-              { value: "12", label: "Platforms covered" },
-              { value: "98%", label: "Clients who return" },
-              { value: "6 wks", label: "Average first launch" },
-            ].map((stat) => (
-              <div key={stat.label}>
+        <section className="border-b border-neutral-900">
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 py-16 md:grid-cols-4">
+            {stats.map((stat, i) => (
+              <Reveal key={stat.label} delay={i * 100}>
                 <dt className="text-sm text-neutral-500">{stat.label}</dt>
-                <dd className="mt-2 text-3xl font-semibold tracking-tight text-white">{stat.value}</dd>
-              </div>
+                <dd className="mt-2 text-4xl font-semibold tracking-tight text-white">
+                  <CountUp value={stat.value} />
+                </dd>
+              </Reveal>
             ))}
           </dl>
         </section>
@@ -192,19 +246,24 @@ export default function Home() {
         {/* Services */}
         <section id="services" className="scroll-mt-24 px-6 py-28">
           <div className="mx-auto max-w-6xl">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Services</h2>
-              <p className="mt-4 text-lg text-neutral-400">
-                From the first sketch to the final release, we cover the full range of your product.
+            <Reveal className="max-w-2xl">
+              <Eyebrow>Services</Eyebrow>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                Six disciplines, one point of view.
+              </h2>
+              <p className="mt-5 text-lg text-neutral-400">
+                We design and build every surface your audience touches, so the product feels like one thing.
               </p>
-            </div>
-            <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-neutral-800 bg-neutral-800 md:grid-cols-2 lg:grid-cols-3">
-              {services.map((service) => (
-                <SpotlightCell key={service.title}>
-                  <service.icon className="size-6 text-neutral-300" aria-hidden="true" />
-                  <h3 className="mt-6 text-lg font-semibold text-white">{service.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-400">{service.description}</p>
-                </SpotlightCell>
+            </Reveal>
+            <div className="mt-16 grid gap-px overflow-hidden rounded-xl border border-neutral-800 bg-neutral-800 md:grid-cols-2 lg:grid-cols-3">
+              {services.map((service, i) => (
+                <Reveal key={service.title} delay={(i % 3) * 90} className="h-full">
+                  <SpotlightCell className="h-full">
+                    <service.icon className="size-6 text-neutral-300" aria-hidden="true" />
+                    <h3 className="mt-6 text-lg font-semibold text-white">{service.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-400">{service.description}</p>
+                  </SpotlightCell>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -213,39 +272,44 @@ export default function Home() {
         {/* Selected work */}
         <section id="work" className="scroll-mt-24 border-t border-neutral-900 px-6 py-28">
           <div className="mx-auto max-w-6xl">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
-                <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Selected work</h2>
-                <p className="mt-4 text-lg text-neutral-400">
-                  Placeholder case studies while our portfolio is being finalised.
-                </p>
-              </div>
-            </div>
-            <div className="mt-14 grid gap-6 md:grid-cols-3">
-              {projects.map((project) => (
-                <Card key={project.title} className="group overflow-hidden p-0">
-                  <div className="relative aspect-[16/10] overflow-hidden border-b border-neutral-800">
-                    <ProjectArt variant={project.art} />
-                    <ArrowUpRight
-                      className="absolute right-4 top-4 size-5 text-neutral-500 transition-colors group-hover:text-white"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <CardContent className="flex-none px-6 pt-5">
-                    <p className="text-xs font-medium uppercase tracking-[0.15em] text-neutral-500">
-                      {project.category}
-                    </p>
-                    <CardTitle className="mt-2 text-xl">{project.title}</CardTitle>
-                    <CardDescription className="mt-2">{project.summary}</CardDescription>
-                  </CardContent>
-                  <CardFooter className="mt-auto flex-wrap px-6 pb-6 pt-2">
-                    {project.tags.map((tag) => (
-                      <Badge key={tag} variant="outline">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </CardFooter>
-                </Card>
+            <Reveal className="max-w-2xl">
+              <Eyebrow>Selected work</Eyebrow>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                Work that holds up in use.
+              </h2>
+              <p className="mt-5 text-lg text-neutral-400">
+                Placeholder case studies while the full portfolio is finalised.
+              </p>
+            </Reveal>
+            <div className="mt-16 grid gap-6 md:grid-cols-3">
+              {projects.map((project, i) => (
+                <Reveal key={project.title} delay={i * 110} className="h-full">
+                  <Card className="group h-full overflow-hidden p-0 transition-transform duration-500 hover:-translate-y-1">
+                    <div className="relative aspect-[16/10] overflow-hidden border-b border-neutral-800">
+                      <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
+                        <ProjectArt variant={project.art} />
+                      </div>
+                      <ArrowUpRight
+                        className="absolute right-4 top-4 size-5 text-neutral-500 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <CardContent className="flex-none px-6 pt-5">
+                      <p className="text-xs font-medium uppercase tracking-[0.15em] text-neutral-500">
+                        {project.category}
+                      </p>
+                      <CardTitle className="mt-2 text-xl">{project.title}</CardTitle>
+                      <CardDescription className="mt-2">{project.summary}</CardDescription>
+                    </CardContent>
+                    <CardFooter className="mt-auto flex-wrap px-6 pb-6 pt-2">
+                      {project.tags.map((tag) => (
+                        <Badge key={tag} variant="outline">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </CardFooter>
+                  </Card>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -253,30 +317,42 @@ export default function Home() {
 
         {/* Testimonial placeholder */}
         <section className="border-t border-neutral-900 px-6 py-28">
-          <figure className="mx-auto max-w-3xl text-center">
-            {/* TODO: Replace with a real client quote and name. */}
-            <blockquote className="text-2xl font-medium leading-relaxed text-white sm:text-3xl">
-              “Placeholder quote: Whizzarc made our product feel consistent on every screen we use.”
-            </blockquote>
-            <figcaption className="mt-6 text-sm text-neutral-500">Placeholder Name, Placeholder Role</figcaption>
-          </figure>
+          <Reveal>
+            <figure className="mx-auto max-w-3xl text-center">
+              {/* TODO: Replace with a real client quote and name. */}
+              <blockquote className="text-2xl font-medium leading-relaxed text-white sm:text-3xl">
+                “Placeholder quote: they made our product feel consistent on every screen we use, and the launch went
+                exactly to plan.”
+              </blockquote>
+              <figcaption className="mt-6 text-sm text-neutral-500">Placeholder Name, Placeholder Role</figcaption>
+            </figure>
+          </Reveal>
         </section>
 
         {/* Process */}
         <section id="process" className="scroll-mt-24 border-t border-neutral-900 px-6 py-28">
           <div className="mx-auto max-w-6xl">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Process</h2>
-              <p className="mt-4 text-lg text-neutral-400">
-                A clear four-step path from idea to launch.
+            <Reveal className="max-w-2xl">
+              <Eyebrow>Process</Eyebrow>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                From idea to launch, in four steps.
+              </h2>
+              <p className="mt-5 text-lg text-neutral-400">
+                Weekly check-ins and a visible plan, so you always know what is happening and why.
               </p>
-            </div>
-            <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-              {processSteps.map((step) => (
-                <li key={step.title} className="border-t border-neutral-800 pt-6">
-                  <span className="font-mono text-xs text-neutral-500">{step.step}</span>
-                  <h3 className="mt-3 text-xl font-semibold text-white">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-neutral-400">{step.description}</p>
+            </Reveal>
+            <ol className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+              {processSteps.map((step, i) => (
+                <li key={step.title}>
+                  <Reveal delay={i * 120}>
+                    <div className="draw-line h-px w-full bg-neutral-700" aria-hidden="true" />
+                    <span className="mt-6 block font-mono text-xs text-neutral-500">{step.step}</span>
+                    <h3 className="mt-3 text-xl font-semibold text-white">{step.title}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-neutral-400">{step.description}</p>
+                    <Badge variant="outline" className="mt-5">
+                      {step.deliverable}
+                    </Badge>
+                  </Reveal>
                 </li>
               ))}
             </ol>
@@ -285,10 +361,13 @@ export default function Home() {
 
         {/* Contact */}
         <section id="contact" className="scroll-mt-24 border-t border-neutral-900 px-6 py-28">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">Let&apos;s talk about your project</h2>
-            <p className="mx-auto mt-5 max-w-xl text-lg text-neutral-400">
-              Tell us what you are building and we will reply within two working days.
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <Eyebrow>Contact</Eyebrow>
+            <h2 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+              Let&apos;s make something worth looking at.
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl text-lg text-neutral-400">
+              Share a few details about your project. We reply within two working days with a clear next step.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-6 text-neutral-200 sm:flex-row sm:gap-10">
               {/* TODO: Replace with the real contact email address. */}
@@ -304,9 +383,11 @@ export default function Home() {
             </div>
             <Button asChild size="lg" className="mt-10">
               {/* TODO: Replace with the real contact email address. */}
-              <a href="mailto:hello@example.com">Email us</a>
+              <a href="mailto:hello@example.com">
+                Email us <ArrowRight className="size-4" />
+              </a>
             </Button>
-          </div>
+          </Reveal>
         </section>
       </main>
 
